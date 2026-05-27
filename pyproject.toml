@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "st-orcarouter"
+version = "0.1.0"
+description = "Streamlit connection for OrcaRouter — adaptive LLM routing across 150+ models through one OpenAI-compatible API"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "OrcaRouter" }]
+keywords = ["streamlit", "orcarouter", "llm", "openai", "connection", "chatbot", "llm-gateway"]
+dependencies = [
+    "streamlit>=1.28",
+    "openai>=1.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://www.orcarouter.ai"
+Documentation = "https://docs.orcarouter.ai"
+Repository = "https://github.com/Continuum-AI-Corp/streamlit-orcarouter"
+Models = "https://www.orcarouter.ai/models"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/st_orcarouter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
